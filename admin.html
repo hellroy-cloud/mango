@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Обращения — MANGO</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="font-sans antialiased">
+    <main class="min-h-screen bg-ink-950 px-4 py-8">
+      <div class="mx-auto max-w-6xl">
+        <header class="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="font-display tracking-[0.28em] text-gold-200">MANGO</p>
+            <h1 class="font-serif text-3xl text-gold-100">Обращения с сайта</h1>
+          </div>
+          <div class="flex gap-3">
+            <a href="index.html" class="rounded-full border border-gold-400/30 px-4 py-2 text-sm text-gold-200">На сайт</a>
+            <button type="button" data-logout class="rounded-full border border-gold-400/30 px-4 py-2 text-sm text-gold-200">Выйти</button>
+          </div>
+        </header>
+        <div data-filters class="mb-6 flex flex-wrap gap-2"></div>
+        <div class="overflow-x-auto rounded-3xl border border-gold-400/15">
+          <table class="min-w-full text-left text-sm">
+            <thead class="bg-ink-900 text-gold-300">
+              <tr>
+                <th class="px-4 py-3">Клиент</th>
+                <th class="px-4 py-3">Процедура</th>
+                <th class="px-4 py-3">Сообщение</th>
+                <th class="px-4 py-3">Статус</th>
+                <th class="px-4 py-3"></th>
+              </tr>
+            </thead>
+            <tbody data-rows></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div data-modal hidden class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4">
+        <form data-edit-form class="w-full max-w-lg rounded-3xl border border-gold-400/20 bg-ink-900 p-6">
+          <h2 class="font-serif text-2xl text-gold-100">Редактирование обращения</h2>
+          <div class="mt-4 grid gap-3">
+            <input name="name" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2" />
+            <input name="phone" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2" />
+            <input name="email" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2" />
+            <input name="service" placeholder="Процедура" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2" />
+            <input name="specialist" placeholder="Специалист" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2" />
+            <select name="status" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2">
+              <option value="new">Новое</option>
+              <option value="confirmed">В работе</option>
+              <option value="done">Отвечено</option>
+              <option value="cancelled">Отклонено</option>
+            </select>
+            <textarea name="message" rows="5" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2"></textarea>
+          </div>
+          <p data-edit-error hidden class="mt-3 text-sm text-red-300"></p>
+          <div class="mt-5 flex justify-end gap-3">
+            <button type="button" data-cancel class="px-4 py-2 text-gold-300">Отмена</button>
+            <button type="submit" class="rounded-full border border-gold-400/50 px-5 py-2 text-gold-100">Сохранить</button>
+          </div>
+        </form>
+      </div>
+    </main>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

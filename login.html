@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Вход — MANGO</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="font-sans antialiased">
+    <main class="flex min-h-screen items-center justify-center bg-ink-950 px-4">
+      <div class="w-full max-w-md rounded-3xl border border-gold-400/15 bg-ink-900 p-8">
+        <p class="text-center font-display text-3xl tracking-[0.28em] text-gold-200">MANGO</p>
+        <h1 class="mt-4 text-center font-serif text-2xl text-gold-100">Панель администратора</h1>
+        <p class="mb-8 mt-2 text-center text-sm text-gold-300/70">Доступ только для администраторов сайта</p>
+        <form data-login-form class="grid gap-4">
+          <label class="grid gap-2 text-sm text-gold-200/80">
+            Логин
+            <input name="username" required autocomplete="username" class="rounded-xl border border-gold-400/20 bg-ink-950 px-4 py-3 outline-none focus:border-gold-400/50" />
+          </label>
+          <label class="grid gap-2 text-sm text-gold-200/80">
+            Пароль
+            <input name="password" type="password" required autocomplete="current-password" class="rounded-xl border border-gold-400/20 bg-ink-950 px-4 py-3 outline-none focus:border-gold-400/50" />
+          </label>
+          <p data-login-error hidden class="text-sm text-red-300"></p>
+          <button type="submit" class="rounded-full border border-gold-400/50 px-5 py-3 tracking-[0.16em] text-gold-100 disabled:opacity-60">Войти</button>
+        </form>
+      </div>
+    </main>
+    <script src="js/login.js"></script>
+  </body>
+</html>
