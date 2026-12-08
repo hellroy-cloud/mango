@@ -1,30 +1,29 @@
 <?php
-declare(strict_types=1);
-require __DIR__ . '/common.php';
+require_once __DIR__ . '/lib.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['error' => 'Метод не поддерживается']);
-    exit;
+    mango_json(array('error' => 'Метод не поддерживается'), 405);
 }
 
-if (!rate_limit('login:' . client_ip(), 8, 15 * 60 * 1000)) {
-    http_response_code(429);
-    echo json_encode(['error' => 'Слишком много попыток входа'], JSON_UNESCAPED_UNICODE);
-    exit;
+$cfg = mango_config();
+if ($cfg === null) {
+    mango_json(array('error' => 'Создайте config.php из config.example.php'), 500);
 }
 
-$cfg = config();
-$body = json_input();
-$username = clean($body['username'] ?? '', 80);
-$password = (string) ($body['password'] ?? '');
-
-if (!hash_equals((string) $cfg['admin_username'], $username) || !hash_equals((string) $cfg['admin_password'], $password)) {
-    http_response_code(401);
-    echo json_encode(['error' => 'Неверный логин или пароль'], JSON_UNESCAPED_UNICODE);
-    exit;
+$body = mango_json_input();
+if (!$body) {
+    $body = $_POST;
 }
 
-start_admin_session();
-$_SESSION['admin'] = true;
-echo json_encode(['ok' => true]);
+$username = mango_clean(isset($body['username']) ? $body['username'] : '', 80);
+$password = isset($body['password']) ? (string) $body['password'] : '';
+$expectedUser = isset($cfg['admin_username']) ? (string) $cfg['admin_username'] : '';
+$expectedPass = isset($cfg['admin_password']) ? (string) $cfg['admin_password'] : '';
+
+if ($expectedUser === '' || $expectedPass === '' || !hash_equals($expectedUser, $username) || !hash_equals($expectedPass, $password)) {
+    mango_json(array('error' => 'Неверный логин или пароль'), 401);
+}
+
+mango_session_start();
+$_SESSION['mango_admin'] = true;
+mango_json(array('ok' => true));

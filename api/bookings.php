@@ -1,13 +1,10 @@
 <?php
-declare(strict_types=1);
-require __DIR__ . '/common.php';
-require_admin();
+require_once __DIR__ . '/lib.php';
+mango_require_admin_json();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-    http_response_code(405);
-    echo json_encode(['error' => 'Метод не поддерживается']);
-    exit;
+    mango_json(array('error' => 'Метод не поддерживается'), 405);
 }
 
-$store = read_store();
-echo json_encode(['bookings' => $store['bookings']], JSON_UNESCAPED_UNICODE);
+$store = mango_read_store();
+mango_json(array('bookings' => $store['bookings']));

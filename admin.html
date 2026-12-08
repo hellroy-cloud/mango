@@ -6,69 +6,119 @@
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <title>Обращения — MANGO</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
   </head>
-  <body class="font-sans antialiased">
-    <main class="min-h-screen bg-ink-950 px-4 py-8">
-      <div class="mx-auto max-w-6xl">
-        <header class="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p class="font-display tracking-[0.28em] text-gold-200">MANGO</p>
-            <h1 class="font-serif text-3xl text-gold-100">Обращения с сайта</h1>
-          </div>
-          <div class="flex gap-3">
-            <a href="index.html" class="rounded-full border border-gold-400/30 px-4 py-2 text-sm text-gold-200">На сайт</a>
-            <button type="button" data-logout class="rounded-full border border-gold-400/30 px-4 py-2 text-sm text-gold-200">Выйти</button>
-          </div>
-        </header>
-        <div data-filters class="mb-6 flex flex-wrap gap-2"></div>
-        <div class="overflow-x-auto rounded-3xl border border-gold-400/15">
-          <table class="min-w-full text-left text-sm">
-            <thead class="bg-ink-900 text-gold-300">
-              <tr>
-                <th class="px-4 py-3">Клиент</th>
-                <th class="px-4 py-3">Процедура</th>
-                <th class="px-4 py-3">Сообщение</th>
-                <th class="px-4 py-3">Статус</th>
-                <th class="px-4 py-3"></th>
-              </tr>
-            </thead>
-            <tbody data-rows></tbody>
-          </table>
-        </div>
+  <body class="admin-body">
+    <header class="admin-top">
+      <div>
+        <p class="admin-brand">MANGO</p>
+        <h1>Обращения с сайта</h1>
       </div>
+      <div class="admin-top-actions">
+        <button class="admin-btn admin-btn-primary" type="button" data-add>Добавить запись</button>
+        <a class="admin-btn" href="index.html">На сайт</a>
+        <button class="admin-btn" type="button" data-logout>Выйти</button>
+      </div>
+    </header>
 
-      <div data-modal hidden class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4">
-        <form data-edit-form class="w-full max-w-lg rounded-3xl border border-gold-400/20 bg-ink-900 p-6">
-          <h2 class="font-serif text-2xl text-gold-100">Редактирование обращения</h2>
-          <div class="mt-4 grid gap-3">
-            <input name="name" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2" />
-            <input name="phone" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2" />
-            <input name="email" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2" />
-            <input name="service" placeholder="Процедура" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2" />
-            <input name="specialist" placeholder="Специалист" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2" />
-            <select name="status" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2">
-              <option value="new">Новое</option>
-              <option value="confirmed">В работе</option>
-              <option value="done">Отвечено</option>
-              <option value="cancelled">Отклонено</option>
-            </select>
-            <textarea name="message" rows="5" class="rounded-xl border border-gold-400/20 bg-ink-950 px-3 py-2"></textarea>
-          </div>
-          <p data-edit-error hidden class="mt-3 text-sm text-red-300"></p>
-          <div class="mt-5 flex justify-end gap-3">
-            <button type="button" data-cancel class="px-4 py-2 text-gold-300">Отмена</button>
-            <button type="submit" class="rounded-full border border-gold-400/50 px-5 py-2 text-gold-100">Сохранить</button>
-          </div>
-        </form>
+    <p data-flash hidden class="admin-flash"></p>
+
+    <section class="admin-calendar-wrap">
+      <div class="cal-nav">
+        <button class="admin-btn" type="button" data-cal-prev>←</button>
+        <h2 data-cal-title></h2>
+        <button class="admin-btn" type="button" data-cal-today>Сегодня</button>
+        <button class="admin-btn" type="button" data-cal-next>→</button>
       </div>
-    </main>
+      <p class="cal-legend">
+        <span class="cal-dot free"></span> свободно
+        <span class="cal-dot busy"></span> занято
+        <span class="cal-hint">Нажмите на свободный час, чтобы добавить запись</span>
+      </p>
+      <div class="cal-scroll">
+        <div class="cal-grid" data-calendar></div>
+      </div>
+    </section>
+
+    <nav class="admin-filters" data-filters></nav>
+    <p data-empty hidden class="admin-empty">Обращений пока нет</p>
+    <div class="admin-list" data-list></div>
+
+    <div data-modal hidden class="admin-modal">
+      <form data-edit-form class="admin-modal-card">
+        <h2 data-modal-title>Запись</h2>
+        <input type="hidden" name="id" />
+        <label>ФИО
+          <input name="client" required />
+        </label>
+        <label>Телефон
+          <input name="phone" required />
+        </label>
+        <label>Откуда запись
+          <select name="source">
+            <option value="phone">Телефон</option>
+            <option value="vk">ВКонтакте</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="site">Сайт</option>
+            <option value="other">Другое</option>
+          </select>
+        </label>
+        <div class="admin-form-row">
+          <label>Дата
+            <input name="date" type="date" required />
+          </label>
+          <label>Время
+            <input name="time" type="time" step="1800" required />
+          </label>
+        </div>
+        <label>Длительность
+          <select name="duration">
+            <option value="30">30 минут</option>
+            <option value="60" selected>1 час</option>
+            <option value="90">1,5 часа</option>
+            <option value="120">2 часа</option>
+          </select>
+        </label>
+        <label>Процедура
+          <select name="service">
+            <option value="">Выберите процедуру</option>
+            <option>Эстетическая косметология</option>
+            <option>Аппаратная косметология</option>
+            <option>Массажи</option>
+            <option>Детские массажи</option>
+          </select>
+        </label>
+        <label>Специалист
+          <select name="specialist">
+            <option value="Полина">Полина — FACE</option>
+            <option value="Наталья">Наталья — BODY</option>
+          </select>
+        </label>
+        <label>Статус
+          <select name="status">
+            <option value="new">Новое</option>
+            <option value="confirmed">Подтверждено</option>
+            <option value="done">Отвечено</option>
+            <option value="cancelled">Отклонено</option>
+          </select>
+        </label>
+        <label>Email
+          <input name="email" type="email" />
+        </label>
+        <label>Комментарий
+          <textarea name="message" rows="4"></textarea>
+        </label>
+        <p data-edit-error hidden class="admin-error"></p>
+        <div class="admin-modal-actions">
+          <button class="admin-btn" type="button" data-cancel>Отмена</button>
+          <button class="admin-btn admin-btn-primary" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/store.js"></script>
     <script src="js/admin.js"></script>
   </body>
 </html>

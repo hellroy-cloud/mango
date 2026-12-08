@@ -1,8 +1,12 @@
 <?php
-declare(strict_types=1);
-require __DIR__ . '/common.php';
-
-start_admin_session();
-$_SESSION = [];
-session_destroy();
-echo json_encode(['ok' => true]);
+require_once __DIR__ . '/lib.php';
+mango_session_start();
+$_SESSION = array();
+if (session_id() !== '') {
+    session_destroy();
+}
+if (!empty($_GET['redirect']) || (isset($_POST['redirect']) && $_POST['redirect'])) {
+    header('Location: ../login.php');
+    exit;
+}
+mango_json(array('ok' => true));

@@ -6,34 +6,29 @@
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <title>Вход — MANGO</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
   </head>
-  <body class="font-sans antialiased">
-    <main class="flex min-h-screen items-center justify-center bg-ink-950 px-4">
-      <div class="w-full max-w-md rounded-3xl border border-gold-400/15 bg-ink-900 p-8">
-        <p class="text-center font-display text-3xl tracking-[0.28em] text-gold-200">MANGO</p>
-        <h1 class="mt-4 text-center font-serif text-2xl text-gold-100">Панель администратора</h1>
-        <p class="mb-8 mt-2 text-center text-sm text-gold-300/70">Доступ только для администраторов сайта</p>
-        <form data-login-form class="grid gap-4">
-          <label class="grid gap-2 text-sm text-gold-200/80">
-            Логин
-            <input name="username" required autocomplete="username" class="rounded-xl border border-gold-400/20 bg-ink-950 px-4 py-3 outline-none focus:border-gold-400/50" />
+  <body class="admin-body">
+    <main class="admin-login">
+      <div class="admin-login-card">
+        <p class="admin-brand">MANGO</p>
+        <h1>Панель администратора</h1>
+        <p class="admin-lead">Войдите, чтобы смотреть и подтверждать обращения</p>
+        <form data-login-form class="admin-form">
+          <label>Логин
+            <input name="username" required autocomplete="username" />
           </label>
-          <label class="grid gap-2 text-sm text-gold-200/80">
-            Пароль
-            <input name="password" type="password" required autocomplete="current-password" class="rounded-xl border border-gold-400/20 bg-ink-950 px-4 py-3 outline-none focus:border-gold-400/50" />
+          <label>Пароль
+            <input name="password" type="password" required autocomplete="current-password" />
           </label>
-          <p data-login-error hidden class="text-sm text-red-300"></p>
-          <button type="submit" class="rounded-full border border-gold-400/50 px-5 py-3 tracking-[0.16em] text-gold-100 disabled:opacity-60">Войти</button>
+          <p data-login-error hidden class="admin-error"></p>
+          <button type="submit" class="admin-btn admin-btn-primary">Войти</button>
         </form>
       </div>
     </main>
+    <script src="js/config.js"></script>
+    <script src="js/store.js"></script>
     <script src="js/login.js"></script>
   </body>
 </html>

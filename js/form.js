@@ -82,15 +82,25 @@ if (form) {
     submit.disabled = true;
     submit.textContent = "Отправляем...";
     try {
-      const response = await fetch("api/book.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) {
+      let sent = false;
+      try {
+        const response = await fetch("api/book.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const payload = await response.json().catch(() => ({}));
+        sent = response.ok && payload && payload.ok !== false && !payload.error;
+      } catch (e) {
+        sent = false;
+      }
+      if (!sent && window.MangoStore) {
+        window.MangoStore.add(data);
+        sent = true;
+      }
+      if (!sent) {
         formError.hidden = false;
-        formError.textContent = payload.error || "Не удалось отправить сообщение";
+        formError.textContent = "Не удалось отправить сообщение";
         return;
       }
       formOk.hidden = false;

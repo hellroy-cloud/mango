@@ -1,103 +1,65 @@
 <?php
-declare(strict_types=1);
-
+require_once __DIR__ . '/lib.php';
 header('Content-Type: application/json; charset=utf-8');
 
-const STORE = __DIR__ . '/../data/store.json';
-const CONFIG_PATH = __DIR__ . '/../config.php';
-
-function config(): array
+function config()
 {
-    if (!is_file(CONFIG_PATH)) {
-        http_response_code(500);
-        echo json_encode(['error' => 'Создайте config.php из config.example.php'], JSON_UNESCAPED_UNICODE);
-        exit;
+    $cfg = mango_config();
+    if ($cfg === null) {
+        mango_json(array('error' => 'Создайте config.php из config.example.php'), 500);
     }
-    /** @var array $cfg */
-    $cfg = require CONFIG_PATH;
     return $cfg;
 }
 
-function json_input(): array
+function json_input()
 {
-    $raw = file_get_contents('php://input') ?: '';
-    $data = json_decode($raw, true);
-    return is_array($data) ? $data : [];
+    return mango_json_input();
 }
 
-function clean(mixed $value, int $max = 200): string
+function clean($value, $max = 200)
 {
-    if (!is_string($value)) {
-        return '';
-    }
-    $value = preg_replace('/\s+/u', ' ', $value) ?? '';
-    $value = trim($value);
-    if (function_exists('mb_substr')) {
-        return mb_substr($value, 0, $max);
-    }
-    return substr($value, 0, $max);
+    return mango_clean($value, $max);
 }
 
-function read_store(): array
+function read_store()
 {
-    if (!is_file(STORE)) {
-        return ['bookings' => []];
-    }
-    $parsed = json_decode((string) file_get_contents(STORE), true);
-    $bookings = is_array($parsed['bookings'] ?? null) ? $parsed['bookings'] : [];
-    return ['bookings' => $bookings];
+    return mango_read_store();
 }
 
-function write_store(array $store): void
+function write_store($store)
 {
-    $dir = dirname(STORE);
-    if (!is_dir($dir)) {
-        mkdir($dir, 0755, true);
-    }
-    $tmp = STORE . '.tmp';
-    file_put_contents($tmp, json_encode($store, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
-    rename($tmp, STORE);
+    mango_write_store($store);
 }
 
-function start_admin_session(): void
+function start_admin_session()
 {
-    if (session_status() !== PHP_SESSION_ACTIVE) {
-        session_set_cookie_params([
-            'lifetime' => 60 * 60 * 12,
-            'path' => '/',
-            'httponly' => true,
-            'samesite' => 'Strict',
-        ]);
-        session_start();
-    }
+    mango_session_start();
 }
 
-function require_admin(): void
+function require_admin()
 {
-    start_admin_session();
-    if (empty($_SESSION['admin'])) {
-        http_response_code(401);
-        echo json_encode(['error' => 'unauthorized']);
-        exit;
-    }
+    mango_require_admin_json();
 }
 
-function client_ip(): string
+function client_ip()
 {
-    return $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    return isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'unknown';
 }
 
-function rate_limit(string $key, int $limit, int $windowMs): bool
+function rate_limit($key, $limit, $windowMs)
 {
     $file = sys_get_temp_dir() . '/mango-rate.json';
     $now = (int) round(microtime(true) * 1000);
-    $all = [];
+    $all = array();
     if (is_file($file)) {
-        $all = json_decode((string) file_get_contents($file), true) ?: [];
+        $decoded = json_decode((string) file_get_contents($file), true);
+        if (is_array($decoded)) {
+            $all = $decoded;
+        }
     }
-    $current = $all[$key] ?? null;
-    if (!$current || ($current['resetAt'] ?? 0) < $now) {
-        $all[$key] = ['count' => 1, 'resetAt' => $now + $windowMs];
+    $current = isset($all[$key]) ? $all[$key] : null;
+    if (!$current || (isset($current['resetAt']) ? $current['resetAt'] : 0) < $now) {
+        $all[$key] = array('count' => 1, 'resetAt' => $now + $windowMs);
         file_put_contents($file, json_encode($all));
         return true;
     }

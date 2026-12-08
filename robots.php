@@ -7,7 +7,9 @@ echo <<<TXT
 User-agent: Yandex
 Allow: /
 Disallow: /admin.html
+Disallow: /admin.php
 Disallow: /login.html
+Disallow: /login.php
 Disallow: /api/
 Disallow: /data/
 Disallow: /include/
@@ -18,7 +20,9 @@ Host: {$host}
 User-agent: Googlebot
 Allow: /
 Disallow: /admin.html
+Disallow: /admin.php
 Disallow: /login.html
+Disallow: /login.php
 Disallow: /api/
 Disallow: /data/
 Disallow: /include/
@@ -26,7 +30,9 @@ Disallow: /include/
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /admin.php
 Disallow: /login.html
+Disallow: /login.php
 Disallow: /api/
 Disallow: /data/
 Disallow: /include/

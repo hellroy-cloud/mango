@@ -1,66 +1,40 @@
 <?php
-declare(strict_types=1);
-require __DIR__ . '/common.php';
-require_admin();
+require_once __DIR__ . '/lib.php';
+mango_require_admin_json();
 
-$id = clean($_GET['id'] ?? '', 40);
+$body = mango_json_input();
+if (!$body) {
+    $body = $_POST;
+}
+
+$id = mango_clean(isset($_GET['id']) ? $_GET['id'] : '', 40);
+if ($id === '' && isset($body['id'])) {
+    $id = mango_clean($body['id'], 40);
+}
 if ($id === '') {
-    http_response_code(400);
-    echo json_encode(['error' => 'Не указан id'], JSON_UNESCAPED_UNICODE);
-    exit;
-}
-
-$store = read_store();
-$index = null;
-foreach ($store['bookings'] as $i => $item) {
-    if (($item['id'] ?? '') === $id) {
-        $index = $i;
-        break;
-    }
-}
-
-if ($index === null) {
-    http_response_code(404);
-    echo json_encode(['error' => 'Запись не найдена'], JSON_UNESCAPED_UNICODE);
-    exit;
+    mango_json(array('error' => 'Не указан id'), 400);
 }
 
 $method = $_SERVER['REQUEST_METHOD'];
+$action = isset($body['action']) ? mango_clean($body['action'], 20) : '';
 
-if ($method === 'DELETE') {
-    array_splice($store['bookings'], $index, 1);
-    write_store($store);
-    echo json_encode(['ok' => true]);
-    exit;
+if ($method === 'DELETE' || $action === 'delete') {
+    if (!mango_delete_booking($id)) {
+        mango_json(array('error' => 'Запись не найдена'), 404);
+    }
+    mango_json(array('ok' => true));
 }
 
-if ($method === 'PATCH' || $method === 'POST') {
-    $body = json_input();
-    $statuses = ['new', 'confirmed', 'done', 'cancelled'];
-    $booking = $store['bookings'][$index];
-    foreach (['name', 'phone', 'email', 'service', 'specialist', 'date', 'time'] as $key) {
-        if (array_key_exists($key, $body)) {
-            $booking[$key] = clean($body[$key], 80);
-        }
+if ($method === 'PATCH' || $method === 'POST' || $method === 'PUT') {
+    if ($action === 'status' && isset($body['status'])) {
+        $updated = mango_update_booking($id, array('status' => $body['status']));
+    } else {
+        $updated = mango_update_booking($id, $body);
     }
-    if (array_key_exists('message', $body)) {
-        $booking['message'] = clean($body['message'], 800);
+    if ($updated === null) {
+        mango_json(array('error' => 'Запись не найдена'), 404);
     }
-    if (isset($body['status'])) {
-        $status = clean($body['status'], 20);
-        if (!in_array($status, $statuses, true)) {
-            http_response_code(400);
-            echo json_encode(['error' => 'Некорректный статус'], JSON_UNESCAPED_UNICODE);
-            exit;
-        }
-        $booking['status'] = $status;
-    }
-    $booking['updatedAt'] = gmdate('c');
-    $store['bookings'][$index] = $booking;
-    write_store($store);
-    echo json_encode(['booking' => $booking], JSON_UNESCAPED_UNICODE);
-    exit;
+    mango_json(array('booking' => $updated));
 }
 
-http_response_code(405);
-echo json_encode(['error' => 'Метод не поддерживается']);
+mango_json(array('error' => 'Метод не поддерживается'), 405);
