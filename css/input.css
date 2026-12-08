@@ -46,6 +46,22 @@ textarea {
   color-scheme: dark;
 }
 
+.hero-cta {
+  pointer-events: auto;
+}
+
+.hero-top-fade {
+  background-image: linear-gradient(to bottom, rgba(11, 8, 6, 0.55), transparent);
+}
+
+.hero-bottom-fade {
+  background-image: linear-gradient(to top, rgba(11, 8, 6, 0.7), transparent);
+}
+
+.hero-button {
+  background-color: rgba(11, 8, 6, 0.4);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
