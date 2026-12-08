@@ -1,7 +1,28 @@
-User-agent: *
+User-agent: Yandex
 Allow: /
-
 Disallow: /admin.html
 Disallow: /login.html
 Disallow: /api/
 Disallow: /data/
+Disallow: /include/
+Disallow: /config.php
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&_openstat
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /api/
+Disallow: /data/
+Disallow: /include/
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /api/
+Disallow: /data/
+Disallow: /include/
+Disallow: /config.php
+
+Sitemap: /sitemap.xml
