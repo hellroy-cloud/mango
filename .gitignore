@@ -1,0 +1,25 @@
+# secrets
+config.php
+.env
+.env.*
+
+# runtime
+data/store.json
+data/*.tmp
+
+# original unoptimized photos
+images/originals/
+
+# node leftovers
+node_modules/
+.next/
+out/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.log
+*.swp
