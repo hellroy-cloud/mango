@@ -94,6 +94,7 @@ if (form) {
         return;
       }
       formOk.hidden = false;
+      if (typeof window.MANGO_GOAL === "function") window.MANGO_GOAL("feedback");
       form.reset();
       setFieldError(nameInput, nameError, "");
       setFieldError(phoneInput, phoneError, "");
